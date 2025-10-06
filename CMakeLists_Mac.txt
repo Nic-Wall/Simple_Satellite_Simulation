@@ -1,0 +1,32 @@
+#CMake required version
+cmake_minimum_required(VERSION 3.29)
+
+#Project declaration
+project(OrbitSimulation)
+
+#C++ Standard
+set(CMAKECXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+#Finding OpenGL package
+find_package(OpenGL REQUIRED)
+
+#Finding the package path for glfw and including it's directory
+find_package(glfw3 REQUIRED PATHS "/opt/homebrew/Cellar/glfw/3.4/include/GLFW")
+include_directories("opt/homebrew/Cellar/glfw/3.4/include/GLFW")
+
+#Adding extra lib directories
+link_directories("/opt/homebrew/Cellar/glfw/3.4/lib")
+
+#Add main file and custom headers to project
+add_executable(OrbitSimulation
+    src/config.h 
+    src/objects.hpp 
+    src/glad.c 
+    src/main.cpp
+)
+
+#Find GLFW
+target_include_directories(OrbitSimulation PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/dependencies)
+#Link Libraries
+target_link_libraries(OrbitSimulation glfw OpenGL::GL) #Would be glfw3 in x86, I believe
